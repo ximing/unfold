@@ -1,10 +1,10 @@
 # Unfold
 
-对某个领域进行深度学习时使用， Unfold 用来把概念和它们之间的关系展开。你在画板上摆放，用自己的话把它们连起来。
+Unfold 是一块用来梳理概念的画布。把读到的概念写在卡片上，再给每条连线写一句自己的解释。哪条关系还说不清，下次就从那里接着读。
 
-在浏览器打开 [unfold.aimo.plus](https://unfold.aimo.plus)，用用户名和密码注册。注册完直接进入。
+**[打开网页版](https://unfold.aimo.plus/)** · [下载桌面版](https://github.com/ximing/unfold/releases/latest) · [画布和卡片图集](https://ximing.ren/works/unfold/)
 
-也可以装桌面客户端。窗口里是同一个网站，网站更新了不用重装。安装包在 [桌面版 v0.1.1](https://github.com/ximing/unfold/releases/tag/desktop-v0.1.1)：
+登录后新建一块画布，放两张概念卡并把它们连起来。桌面客户端打开同一站点，网页更新后无需重装。下面是[桌面版 v0.1.1](https://github.com/ximing/unfold/releases/tag/desktop-v0.1.1) 的安装包。
 
 - [Windows](https://github.com/ximing/unfold/releases/download/desktop-v0.1.1/Unfold_0.1.1_x64-setup.exe)
 - [macOS（Apple 芯片）](https://github.com/ximing/unfold/releases/download/desktop-v0.1.1/Unfold_0.1.1_aarch64.dmg)
