@@ -13,6 +13,8 @@ describe('变更通知', () => {
     expect(shouldPublish('POST', '/api/collections', 400)).toBe(false);
     expect(shouldPublish('POST', '/api/collections/550e8400-e29b-41d4-a716-446655440000/mindmap-adopt', 200)).toBe(false);
     expect(shouldPublish('POST', '/api/collections/550e8400-e29b-41d4-a716-446655440000/mindmap-commit', 200)).toBe(false);
+    expect(shouldPublish('POST', '/api/canvas/boards', 201)).toBe(false);
+    expect(shouldPublish('POST', '/api/canvas/boards/550e8400-e29b-41d4-a716-446655440000/commands', 200)).toBe(false);
   });
 
   it('没有合法的页标识时用固定值', () => {

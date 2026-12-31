@@ -42,6 +42,22 @@
 
   --ease-spring: cubic-bezier(0.32, 1.4, 0.5, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 无限画布纸面工作台。全貌页继续用上面的灰蓝强调色。 */
+  --board-desk: #f3f4ef;
+  --board-paper: #ffffff;
+  --board-green: #2f5d4a;
+  --board-green-deep: #234638;
+  --board-ink: #22332b;
+  --board-muted: #718077;
+  --board-faint: #87938c;
+  --board-line: #dde3dc;
+  --board-soft: #e8eee8;
+  --board-warn: #a66a2e;
+  --board-error: #b54a3c;
+  --board-code: #203e33;
+  --board-sticky: #fff3c4;
+  --board-shadow: 0 8px 24px rgba(34, 51, 43, 0.08);
 }
 
 * { box-sizing: border-box; }

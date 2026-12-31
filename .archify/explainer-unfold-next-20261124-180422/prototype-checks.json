@@ -1,0 +1,13 @@
+{
+  "passed": [
+    "直接记录并放入主题",
+    "原处编辑与本地保存",
+    "保存知识并引用到第二主题",
+    "原内容修改同步到两处引用",
+    "主题批注保持独立",
+    "工作台与连续阅读切换",
+    "刷新后恢复内容",
+    "390px无横向溢出"
+  ],
+  "method": "CSI browser DOM actions; evaluate used for input after native fill failed"
+}

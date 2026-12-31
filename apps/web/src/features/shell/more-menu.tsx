@@ -132,6 +132,15 @@ export const MoreMenu = observer(function MoreMenu() {
           ) : null}
           <button
             type="button"
+            onClick={() => {
+              setOpen(false);
+              navigate('/boards');
+            }}
+          >
+            打开画布
+          </button>
+          <button
+            type="button"
             className="danger"
             onClick={() => {
               void session.logout().then((ok) => {

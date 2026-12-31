@@ -10,7 +10,7 @@ export const HomePage = observer(function HomePage() {
   useEffect(() => {
     void (async () => {
       const ok = await session.restore();
-      navigate(ok ? '/library' : '/login', { replace: true });
+      navigate(ok ? '/boards' : '/login', { replace: true });
     })();
   }, [navigate, session]);
 

@@ -5,18 +5,15 @@ import { loginBodySchema, registerBodySchema } from '@unfold/dto';
 import { and, eq, isNull } from 'drizzle-orm';
 import argon2 from 'argon2';
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
-import { registerAssetRoutes } from './assets/routes.js';
 import { MAX_IMAGE_BYTES } from './assets/upload.js';
 import { accountBody, registerAvatarRoutes } from './avatar/routes.js';
 import { createS3AvatarStore, type AvatarStore } from './avatar/store.js';
-import { registerCardRoutes } from './cards/routes.js';
 import { canvasFromRow, canvasSelection } from './canvas/row.js';
 import { registerCanvasRoutes } from './canvas/routes.js';
-import { registerCollectionRoutes } from './collections/routes.js';
+import { registerCanvasWorkspaceRoutes } from './canvas-workspace/routes.js';
 import { loadConfig } from './config.js';
 import { createDb, createPool } from './db/client.js';
 import { users } from './db/schema.js';
-import { registerEdgeRoutes } from './edges/routes.js';
 import {
   bodyMessage,
   invalidBody,
@@ -24,8 +21,6 @@ import {
   usernameTaken,
   type SessionUser,
 } from './http.js';
-import { registerNodeRoutes } from './nodes/routes.js';
-import { registerSearchRoutes } from './search/routes.js';
 import { registerLive } from './sync/routes.js';
 import { registerWebStatic } from './web-static.js';
 
@@ -233,13 +228,7 @@ export async function buildApp(overrides?: AppOverrides) {
 
   registerAvatarRoutes(app, db, signedSessionUser, avatarStore);
   registerCanvasRoutes(app, db, signedSessionUser);
-
-  registerAssetRoutes(app, db, signedSessionUser);
-  registerCollectionRoutes(app, db, signedSessionUser);
-  registerNodeRoutes(app, db, signedSessionUser);
-  registerEdgeRoutes(app, db, signedSessionUser);
-  registerCardRoutes(app, db, signedSessionUser);
-  registerSearchRoutes(app, db, signedSessionUser);
+  await registerCanvasWorkspaceRoutes(app, db, signedSessionUser);
   await registerLive(app);
 
   await registerWebStatic(app, config.isProduction);

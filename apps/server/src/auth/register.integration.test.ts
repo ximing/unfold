@@ -70,7 +70,7 @@ describe('register', () => {
     expect(login.json().username).toBe(name);
   });
 
-  it('does not create a collection on register', async () => {
+  it('does not create a board on register', async () => {
     const name = freshUsername();
     const res = await app.inject({
       method: 'POST',
@@ -81,11 +81,11 @@ describe('register', () => {
 
     const list = await app.inject({
       method: 'GET',
-      url: '/api/collections',
+      url: '/api/canvas/boards',
       headers: { cookie: cookiePair(res.headers['set-cookie']) },
     });
     expect(list.statusCode).toBe(200);
-    expect(list.json().collections).toEqual([]);
+    expect(list.json().items).toEqual([]);
   });
 
   it('rejects a taken username with 409', async () => {

@@ -25,3 +25,16 @@ export function publishLive(userId: string, client: string): void {
     }
   }
 }
+
+/** 画布事件按资源发送。clientId 与连接上的 client 相同时跳过发送方。 */
+export function publishCanvasLive(userId: string, clientId: string | null, text: string): void {
+  for (const sink of sinks) {
+    if (sink.userId !== userId) continue;
+    if (clientId && sink.client === clientId) continue;
+    try {
+      sink.send(text);
+    } catch {
+      sinks.delete(sink);
+    }
+  }
+}

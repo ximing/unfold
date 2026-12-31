@@ -74,6 +74,13 @@ export async function uploadCardImage(cardId: string, file: File): Promise<strin
   return id.toLowerCase();
 }
 
+export function docHasUploading(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  const node = value as { type?: unknown; content?: unknown };
+  if (node.type === 'uploading') return true;
+  return Array.isArray(node.content) && node.content.some(docHasUploading);
+}
+
 function imageContent(src: string, alt: string | undefined): JSONContent {
   return { type: 'image', attrs: alt ? { src, alt } : { src } };
 }
@@ -111,14 +118,22 @@ function replaceUploading(editor: Editor, key: string, attrs: { src: string; alt
   return found;
 }
 
+function dropPlaceholders(editor: Editor, spots: readonly { key: string }[]): void {
+  if (editor.isDestroyed) return;
+  for (const spot of spots) replaceUploading(editor, spot.key, null);
+}
+
 export async function placeImages(
   editor: Editor,
   cardId: string,
   files: File[],
   pos: number | undefined,
   onError: (message: string) => void,
+  upload?: (file: File) => Promise<string>,
+  still?: () => boolean,
 ): Promise<void> {
   if (files.length === 0 || editor.isDestroyed) return;
+  if (still && !still()) return;
   const spots = files.map((file) => ({ file, key: crypto.randomUUID() }));
   const content = spots.map((spot) => ({ type: 'uploading', attrs: { key: spot.key } }));
   const inserted =
@@ -126,21 +141,36 @@ export async function placeImages(
       ? editor.chain().focus().insertContent(content).run()
       : editor.chain().insertContentAt(pos, content).run();
   if (!inserted) {
+    if (still && !still()) return;
     onError(FAIL_MESSAGE);
     return;
   }
   let message = '';
   for (const spot of spots) {
+    if (editor.isDestroyed) return;
+    if (still && !still()) {
+      dropPlaceholders(editor, spots);
+      return;
+    }
     try {
-      const id = await uploadCardImage(cardId, spot.file);
+      const id = await (upload ?? ((file: File) => uploadCardImage(cardId, file)))(spot.file);
       if (editor.isDestroyed) return;
+      if (still && !still()) {
+        dropPlaceholders(editor, spots);
+        return;
+      }
       const alt = altFrom(spot.file.name);
       const replaced = replaceUploading(editor, spot.key, alt ? { src: id, alt } : { src: id });
       if (!replaced) editor.chain().focus().insertContent(imageContent(id, alt)).run();
     } catch (error) {
+      if (still && !still()) {
+        dropPlaceholders(editor, spots);
+        return;
+      }
       if (!editor.isDestroyed) replaceUploading(editor, spot.key, null);
       if (message === '') message = error instanceof Error && error.message !== '' ? error.message : FAIL_MESSAGE;
     }
   }
+  if (still && !still()) return;
   if (!editor.isDestroyed) onError(message);
 }

@@ -10,7 +10,8 @@
     "dev": "pnpm --parallel --filter @unfold/server --filter @unfold/web dev",
     "lint": "eslint .",
     "test": "pnpm -r --if-present test",
-    "typecheck": "pnpm -r --if-present typecheck"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "dev:prototype": "pnpm --filter @unfold/prototype dev"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

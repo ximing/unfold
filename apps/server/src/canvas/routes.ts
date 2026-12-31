@@ -2,7 +2,7 @@ import { canvasPrefsSchema } from '@unfold/dto';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { users } from '../db/schema.js';
-import type { Database } from '../graph/db.js';
+import type { Database } from '../db/client.js';
 import { invalidBody, type SessionLookup } from '../http.js';
 import { canvasFromRow } from './row.js';
 

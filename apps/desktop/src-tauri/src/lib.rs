@@ -277,10 +277,13 @@ mod tests {
             &"https://tauri.localhost/index.html".parse().unwrap()
         ));
         assert!(navigation_allowed(
-            &"https://unfold.aimo.plus/library".parse().unwrap()
+            &"https://unfold.aimo.plus/boards".parse().unwrap()
         ));
         assert!(navigation_allowed(
-            &"http://localhost:5173/c/1".parse().unwrap()
+            &"http://localhost:5173/b/1".parse().unwrap()
+        ));
+        assert!(navigation_allowed(
+            &"https://unfold.aimo.plus/library".parse().unwrap()
         ));
         assert!(navigation_allowed(&"about:blank".parse().unwrap()));
         assert!(!navigation_allowed(

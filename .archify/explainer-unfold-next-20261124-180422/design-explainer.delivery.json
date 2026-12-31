@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "aa23f27b-c073-46cd-a6d7-7a28f0a939a0",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/candidate.archify.md",
+  "output": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/design-explainer.html",
+  "specification": {
+    "sha256": "67231b0c6617bcb8727fc7fa970b11ea3b3f69f03e3dc8a9e0bcba95cbc4216b",
+    "bytes": 2952
+  },
+  "artifact": {
+    "sha256": "92dfef96b72715a4bc06c57f89bc0a62fad89b78a185da6d9b1f1d92e571a7f6",
+    "bytes": 528625
+  },
+  "explainer": {
+    "preparedSha256": "85314f90a1a06cddd3409ee67bb7830cae709325bd48897fdc8552baf956906c",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "thinking-flow",
+        "inline": true,
+        "sha256": "726695e08dc797517f05d41fae12d8116b777794edf576a2737a216c3b16ff38",
+        "bytes": 832
+      }
+    ]
+  }
+}

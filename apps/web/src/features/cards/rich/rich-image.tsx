@@ -13,14 +13,24 @@ import {
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+type AssetHref = (id: string) => string;
+
+const cardAssetHref: AssetHref = (id) => (UUID.test(id) ? `/api/canvas/assets/${id}` : '');
+let assetHref: AssetHref = cardAssetHref;
+
+/** 画布壳挂载时改到 `/api/canvas/assets`。离开画布后恢复卡片资产地址。 */
+export function setRichAssetHref(next: AssetHref | null): void {
+  assetHref = next ?? cardAssetHref;
+}
+
 function assetSrc(id: string): string {
-  return UUID.test(id) ? `/api/assets/${id}` : '';
+  return assetHref(id);
 }
 
 function readAssetId(element: HTMLElement): string | null {
   const explicit = element.getAttribute('data-asset') ?? '';
   if (UUID.test(explicit)) return explicit.toLowerCase();
-  const match = /\/api\/assets\/([0-9a-f-]{36})/i.exec(element.getAttribute('src') ?? '');
+  const match = /\/api\/(?:canvas\/)?assets\/([0-9a-f-]{36})/i.exec(element.getAttribute('src') ?? '');
   if (match?.[1] && UUID.test(match[1])) return match[1].toLowerCase();
   return null;
 }

@@ -21,8 +21,9 @@ describe('resolveWebDistRoot', () => {
 
 describe('isSpaFallback', () => {
   it('keeps api and health off the page', () => {
+    expect(isSpaFallback('GET', '/boards')).toBe(true);
+    expect(isSpaFallback('GET', '/b/abc?x=1')).toBe(true);
     expect(isSpaFallback('GET', '/library')).toBe(true);
-    expect(isSpaFallback('GET', '/c/abc?x=1')).toBe(true);
     expect(isSpaFallback('GET', '/api/nodes')).toBe(false);
     expect(isSpaFallback('GET', '/api')).toBe(false);
     expect(isSpaFallback('GET', '/health')).toBe(false);
@@ -60,9 +61,13 @@ describe('registerWebStatic', () => {
     expect(home.body).toContain('Unfold');
     expect(home.headers['cache-control']).toBe('no-cache');
 
-    const spa = await app.inject({ method: 'GET', url: '/library' });
+    const spa = await app.inject({ method: 'GET', url: '/boards' });
     expect(spa.statusCode).toBe(200);
     expect(spa.body).toContain('Unfold');
+
+    const board = await app.inject({ method: 'GET', url: '/b/abc' });
+    expect(board.statusCode).toBe(200);
+    expect(board.body).toContain('Unfold');
 
     const asset = await app.inject({ method: 'GET', url: '/assets/app.js' });
     expect(asset.statusCode).toBe(200);

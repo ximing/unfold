@@ -10,7 +10,7 @@ export const RegisterPage = observer(function RegisterPage() {
   const session = useService(SessionService);
   const navigate = useNavigate();
 
-  if (session.username) return <Navigate to="/library" replace />;
+  if (session.username) return <Navigate to="/boards" replace />;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,7 +26,7 @@ export const RegisterPage = observer(function RegisterPage() {
       typeof username === 'string' ? username : '',
       typeof password === 'string' ? password : '',
     );
-    if (ok) navigate('/library');
+    if (ok) navigate('/boards');
   }
 
   return (
@@ -34,7 +34,7 @@ export const RegisterPage = observer(function RegisterPage() {
       <form className="login-card" onSubmit={(event) => void onSubmit(event)}>
         <div className="login-mark">展</div>
         <h1>注册 Unfold</h1>
-        <p className="lede">开一个自己的知识星图。</p>
+        <p className="lede">开一块自己的画布。</p>
         <UField label="用户名" htmlFor="register-username">
           <UTextInput id="register-username" name="username" autoComplete="username" />
         </UField>

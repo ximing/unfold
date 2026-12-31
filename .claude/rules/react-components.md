@@ -14,7 +14,7 @@ paths:
 ## 样式共置与视觉令牌
 
 - **就近共置**：组件样式文件 `<name>.css` 与组件 `<name>.tsx` 放在同一目录并直接 `import './<name>.css'`，禁止新建集中式巨型样式文件。
-- **令牌优先**：颜色、圆角、阴影、毛玻璃、字体族优先复用 `apps/web/src/foundation/base.css` 与 `motion.css` 中的 CSS 变量（浅色分层灰、毛玻璃面板、单灰蓝强调色；界面无衬线、笔记正文衬线、代码等宽）。
+- **令牌优先**：颜色、圆角、阴影、毛玻璃、字体族优先复用 `apps/web/src/foundation/base.css` 与 `motion.css` 中的 CSS 变量。画布用 `--board-*`（书桌、纸面、墨绿）。全局 `--accent` 仍是链接和焦点的蓝。界面无衬线，笔记正文衬线，代码等宽。
 - **基础组件规范**：`apps/web/src/shared/ui/` 下的通用组件统一以 `U` 前缀命名（如 `UButton`、`UField`、`USelect`、`UModal`、`UDateField`），保持受控/无业务耦合的 Props 接口。
 
 ## 交互与可访问性

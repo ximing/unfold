@@ -1,0 +1,1 @@
+{"passed":["自由拖动内容","撤销移动","分组整体移动","双击进入正文编辑","正文保存","自由建立连线","缩放视野","复制内容","移除内容","撤销移除","调整内容尺寸","平移无限画布"],"method":"Browser DOM simulation; native pointer delivery unavailable in background tab; pointer capture excluded"}

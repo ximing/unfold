@@ -13,3 +13,5 @@ export function createPool(): Pool {
 export function createDb(pool: Pool = createPool()) {
   return drizzle(pool, { schema });
 }
+
+export type Database = ReturnType<typeof createDb>;

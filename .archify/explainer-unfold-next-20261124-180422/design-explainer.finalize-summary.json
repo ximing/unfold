@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/candidate.archify.md",
+    "sha256": "67231b0c6617bcb8727fc7fa970b11ea3b3f69f03e3dc8a9e0bcba95cbc4216b",
+    "bytes": 2952
+  },
+  "artifact": {
+    "path": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/design-explainer.html",
+    "sha256": "92dfef96b72715a4bc06c57f89bc0a62fad89b78a185da6d9b1f1d92e571a7f6",
+    "bytes": 528625
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/design-explainer.finalize.json",
+    "summaryReceipt": "/Users/ximing/project/mygithub/unfold/.archify/explainer-unfold-next-20261124-180422/design-explainer.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3439,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

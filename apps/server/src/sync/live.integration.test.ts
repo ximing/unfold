@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { liveNoticeSchema } from '@unfold/dto';
+import { canvasLiveEventSchema } from '@unfold/dto';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../app.js';
 
@@ -55,37 +55,38 @@ describe('同一账号的变更通知', () => {
     const pageB = await app.injectWS(`/api/live?client=${clientB}`, { headers: { cookie } });
     const seenA: string[] = [];
     pageA.on('message', (data) => {
-      const parsed = liveNoticeSchema.safeParse(JSON.parse(String(data)));
-      if (parsed.success) seenA.push(parsed.data.client);
+      const parsed = canvasLiveEventSchema.safeParse(JSON.parse(String(data)));
+      if (parsed.success && parsed.data.clientId) seenA.push(parsed.data.clientId);
     });
     const heard = new Promise<void>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('没有通知')), 4000);
       pageB.on('message', (data) => {
-        const parsed = liveNoticeSchema.safeParse(JSON.parse(String(data)));
-        if (!parsed.success || parsed.data.client !== clientA) return;
+        const parsed = canvasLiveEventSchema.safeParse(JSON.parse(String(data)));
+        if (!parsed.success || parsed.data.clientId !== clientA) return;
         clearTimeout(timer);
         resolve();
       });
     });
 
+    const id = randomUUID();
     const created = await app.inject({
       method: 'POST',
-      url: '/api/collections',
-      payload: { title: `同步${randomUUID().slice(0, 8)}` },
+      url: '/api/canvas/boards',
+      payload: { id, title: `同步${id.slice(0, 8)}` },
       headers: { cookie, 'x-unfold-client': clientA },
     });
     expect(created.statusCode).toBe(201);
-    const id = created.json().id as string;
     await heard;
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(seenA).not.toContain(clientA);
 
     const removed = await app.inject({
       method: 'DELETE',
-      url: `/api/collections/${id}`,
-      headers: { cookie, 'x-unfold-client': clientA },
+      url: `/api/canvas/boards/${id}`,
+      headers: { cookie, 'x-unfold-client': clientA, 'content-type': 'application/json' },
+      payload: { expectedRevision: 1 },
     });
-    expect(removed.statusCode).toBe(204);
+    expect(removed.statusCode).toBe(200);
     pageA.close();
     pageB.close();
   });

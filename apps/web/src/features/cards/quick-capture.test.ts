@@ -109,7 +109,7 @@ describe('docWithImages', () => {
       content: [{ type: 'image', attrs: { src: ASSET_ID.toLowerCase(), alt: '海边 日落' } }],
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/cards/card-1/assets');
+    expect(fetchMock.mock.calls.at(0)?.at(0)).toBe('/api/cards/card-1/assets');
   });
 
   it('多个文件按原顺序排列', async () => {

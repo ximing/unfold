@@ -1,0 +1,18 @@
+export { applyDomainOperation } from './account-command.js';
+export { imageBytesIssue, parseDataImage } from './assets.js';
+export { backupFileIssue, remapBackup, stableAllocator, validateBackup, type IdAllocator, type IdKind } from './backup.js';
+export { applyBoardCommand } from './board-command.js';
+export { absolutePosition, GROUP_LAYOUT, groupFrame, isRegion, relativePosition } from './geometry.js';
+export { canUndo, closeTombstone, commandRequestFingerprint, createIdConflict, matchTombstone, openTombstone, pushHistory } from './history.js';
+export { httpStatusFor, type HttpErrorCode } from './issues.js';
+export { canonicalJson, decodeBase64, decodeCursor, encodeBase64, encodeCursor, paginate } from './json.js';
+export { inspectContentMaterials, type MaterialEdge } from './materials.js';
+export { childItems, descendantIds, isItemHidden, layoutMindmap, MINDMAP_LAYOUT, mindmapIssues } from './mindmap.js';
+export { deriveRichPlain, jsonByteLength, payloadAssetIds, payloadIssue, richAssetIds, utf8ByteLength } from './plain.js';
+export { chooseEndpoint, endpointMatches, projectBoardRelations } from './projection.js';
+export { adaptPrototypeV2 } from './prototype.js';
+export { contentSearchText, includesQuery } from './search.js';
+export { accountPatch, boardSnapshot, diffPatch } from './snapshot.js';
+export type { ApplyContext, ApplyResult, ApplySuccess, BoardCommandResult, CanvasAccount, CoreIssue } from './types.js';
+export { contentUsageOf, usageFingerprint } from './usage.js';
+export { validateBoard } from './validate.js';

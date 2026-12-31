@@ -2,7 +2,7 @@ import { usernameBodySchema } from '@unfold/dto';
 import { and, eq, isNull, ne } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { users } from '../db/schema.js';
-import type { Database } from '../graph/db.js';
+import type { Database } from '../db/client.js';
 import {
   bodyMessage,
   invalidBody,
